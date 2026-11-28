@@ -1,17 +1,4 @@
 class Solution {
-    // int helper(int src, vector<vector<int>>& edge, vector<bool>& hasApple, int parr) {
-    //     int ans = 0;
-    //     for (int i = 0; i < (int)edge[src].size(); i++) {
-    //         int child = edge[src][i];
-    //         if (child != parr) {
-    //             int cost = helper(child, edge, hasApple, src);
-    //             if (cost > 0 || hasApple[child]) {
-    //                 ans += cost + 2;
-    //             }
-    //         }
-    //     }
-    //     return ans;
-    // }
     int helper(int src,vector<vector<int>>& edge, vector<bool>& hasApple,int parr){
         int ans=0;
         for(int i=0;i<edge[src].size();i++){
