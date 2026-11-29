@@ -1,25 +1,19 @@
 class Solution {
+    int helper(int i,vector<int>& nums,int n,vector<int>& dp){
+        if(i>=n-1) return 0;
+        if(dp[i]!=-1) return dp[i];
+        int mini=1e8;
+
+        for(int j=1;j<=nums[i];j++){
+            int cost=helper(i+j,nums,n,dp)+1;
+            mini=min(mini,cost);
+        }
+        return dp[i]= mini;
+    }
 public:
     int jump(vector<int>& nums) {
         int n=nums.size();
-        if(n==1) return 0;
-        int can_reach=nums[0];
-        int jump=1;
-        int c_max_jump=can_reach;
-        int i=0;
-
-        while(i<nums.size() && i<=can_reach){
-            can_reach=max(can_reach,nums[i]+i);
-
-            if(c_max_jump==i && i < n - 1){
-                jump++;
-                c_max_jump=can_reach;
-            }
-
-
-            i++;
-        }
-
-        return jump;
+        vector<int> dp(n,-1);
+        return helper(0,nums,n,dp);
     }
 };
